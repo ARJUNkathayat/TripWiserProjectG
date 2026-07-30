@@ -1,23 +1,24 @@
 .curved-loop-jacket {
-  min-height: 180px;
+  min-height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
+  max-width: 100vw;
   overflow: hidden;
+  position: relative;
+  padding: 0.5rem 0;
 }
 
 .curved-loop-svg {
   user-select: none;
   width: 100%;
-  aspect-ratio: 100 / 12;
+  max-width: 100%;
+  aspect-ratio: 1440 / 220;
   overflow: visible;
   display: block;
-  font-size: 3.5rem;
-  fill: #ea580c;
-  user-select: none;
-  -moz-user-select: none;
-  -webkit-user-select: none;
+  font-size: 2.5rem;
+  fill: #0f3d3e;
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1;

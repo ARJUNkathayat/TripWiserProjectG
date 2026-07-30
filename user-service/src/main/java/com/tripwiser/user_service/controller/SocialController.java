@@ -115,14 +115,25 @@ public class SocialController {
     // Notifications
     @GetMapping("/notifications")
     public List<SocialNotification> getNotifications() {
-        String userId = getCurrentUserId();
-        return socialService.getUserNotifications(userId);
+        String userId = getOptionalCurrentUserId();
+        if (userId == null) {
+            return Collections.emptyList();
+        }
+        try {
+            return socialService.getUserNotifications(userId);
+        } catch (Exception e) {
+            return Collections.emptyList();
+        }
     }
 
     @PutMapping("/notifications/read")
     public Map<String, Boolean> markNotificationsRead() {
-        String userId = getCurrentUserId();
-        socialService.markNotificationsRead(userId);
+        String userId = getOptionalCurrentUserId();
+        if (userId != null) {
+            try {
+                socialService.markNotificationsRead(userId);
+            } catch (Exception ignored) {}
+        }
         Map<String, Boolean> res = new HashMap<>();
         res.put("success", true);
         return res;

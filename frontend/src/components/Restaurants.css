@@ -39,25 +39,26 @@
 }
 .city-pill {
   padding: 8px 18px;
-  background: var(--bg-glass);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: var(--border-radius-full);
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-family: var(--font-body);
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   transition: all var(--transition-fast);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 .city-pill:hover {
-  border-color: var(--accent-primary);
-  color: var(--text-primary);
+  background: #f8fafc;
+  color: #0f172a;
 }
 .city-pill.active {
-  background: var(--accent-gradient);
-  color: white;
-  border-color: transparent;
-  font-weight: 500;
+  background: #0f3d3e;
+  color: #ffffff;
+  border-color: #0f3d3e;
+  box-shadow: 0 4px 14px rgba(15, 61, 62, 0.25);
 }
 
 .filter-row {

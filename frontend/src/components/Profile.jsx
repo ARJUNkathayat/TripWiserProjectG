@@ -120,9 +120,13 @@ const Profile = () => {
       <div className="profile-gam-banner glass-panel animate-fade-in">
         <div className="gam-hero-left">
           <div className="profile-avatar-frame">
-            <div className="profile-avatar">
-              {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
-            </div>
+            {user.avatarUrl || user.photoUrl ? (
+              <img src={user.avatarUrl || user.photoUrl} alt={user.name} className="profile-avatar-img" />
+            ) : (
+              <div className="profile-avatar gradient-avatar">
+                {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
+              </div>
+            )}
             <div className="level-badge-overlay">Lvl {gam.level || 1}</div>
           </div>
 

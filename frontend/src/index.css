@@ -1,40 +1,38 @@
 :root {
-  /* Modern Editorial Light Color Palette */
-  --bg-primary: #fcfbf9;
-  --bg-secondary: #f4f2ed;
-  --bg-surface: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.94);
-  --bg-glass-hover: #ffffff;
-  --bg-elevated: #ffffff;
+  /* Premium Boutique Travel Color Palette (Airbnb Luxe Inspired) */
+  --bg-primary: #faf9f6; /* Warm Off-White Canvas */
+  --bg-secondary: #f4f1ea; /* Soft Stone */
+  --bg-surface: #ffffff; /* Crisp White */
+  --bg-glass: rgba(255, 255, 255, 0.92);
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --text-primary: #0f172a; /* Deep Slate Heading */
+  --text-secondary: #475569; /* Soft Charcoal */
+  --text-muted: #64748b; /* Slate Muted */
 
-  /* Accent Colors (Sunset Terracotta & Ocean Blue) */
-  --accent-primary: #ea580c; /* Warm Terracotta / Orange */
-  --accent-hover: #c2410c;
+  /* Brand Colors */
+  --accent-primary: #f97316; /* Primary Warm Orange */
+  --accent-hover: #ea580c;
   --accent-light: #fff7ed;
-  --accent-solid: #ea580c;
-  
-  --accent-secondary: #0284c7; /* Ocean Blue */
-  --accent-amber: #d97706; /* Warm Amber */
 
-  /* Pastel Tint Card Tokens */
-  --pastel-pink: #fce7f3;
+  /* Deep Contrast Secondary (Teal & Navy) */
+  --accent-secondary: #0f3d3e; /* Deep Editorial Teal */
+  --accent-navy: #1b2a4a; /* Classic Navy */
+  --teal-light: #e6f4f4;
+
+  /* Card Tint Tokens */
   --pastel-peach: #fff7ed;
+  --pastel-teal: #e6f4f4;
   --pastel-lavender: #f5f3ff;
   --pastel-mint: #ecfdf5;
-  --pastel-sky: #f0f9ff;
 
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
 
-  /* Typography: Plus Jakarta Sans & Playfair Display */
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Playfair Display', serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  /* Typography */
+  --font-display: 'Instrument Serif', 'Fraunces', serif;
+  --font-heading: 'Fraunces', 'Plus Jakarta Sans', serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Spacing */
@@ -44,25 +42,23 @@
   --spacing-lg: 1.5rem;
   --spacing-xl: 2rem;
   --spacing-2xl: 3rem;
-  --spacing-3xl: 4rem;
 
-  /* Borders & Shadows */
-  --border-subtle: rgba(15, 23, 42, 0.05);
-  --border-default: rgba(15, 23, 42, 0.08);
-  --border-hover: rgba(15, 23, 42, 0.16);
+  /* Elevation & Shadows */
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-default: rgba(15, 23, 42, 0.09);
+  --border-hover: rgba(15, 23, 42, 0.18);
   --border-radius-sm: 10px;
   --border-radius-md: 16px;
   --border-radius-lg: 24px;
   --border-radius-full: 9999px;
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
 
-  /* Transitions */
-  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Micro-animations */
+  --transition-fast: 150ms ease-out;
+  --transition-normal: 200ms ease-out;
 }
 
 * {
@@ -90,8 +86,9 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.03em;
 }
 
-.font-editorial {
+.font-editorial-serif {
   font-family: var(--font-display);
+  font-style: italic;
 }
 
 h1 {
@@ -108,35 +105,17 @@ a:hover {
   color: var(--accent-hover);
 }
 
-/* Tabular Numbers for Data/Pricing */
-.number-tabular, .price, .amount {
-  font-variant-numeric: tabular-nums;
-  font-family: var(--font-mono);
+/* Button & Micro-Interactions */
+button, .btn-primary, .btn-secondary, .nav-button {
+  transition: all var(--transition-fast);
+  user-select: none;
 }
 
-/* Editorial Glassmorphism Class */
-.glass-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-default);
-  border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow-md);
+button:active, .btn-primary:active, .btn-secondary:active, .nav-button:active {
+  transform: scale(0.97) !important;
 }
 
-/* App Container */
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Solid accent text */
-.text-gradient {
-  color: #ea580c;
-}
-
-/* Primary Button Style */
+/* Primary Button (Orange) */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -150,58 +129,142 @@ a:hover {
   border-radius: var(--border-radius-full);
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
-  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.25);
 }
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
 }
 
-/* Secondary Button Style */
+/* Secondary Button (Deep Teal / Navy) */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: #ffffff;
-  color: var(--text-primary);
+  background-color: var(--accent-secondary);
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
   padding: 12px 24px;
   border-radius: var(--border-radius-full);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--accent-secondary);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-fast);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-secondary);
-  border-color: var(--border-hover);
-  transform: translateY(-1px);
+  background-color: var(--accent-navy);
+  border-color: var(--accent-navy);
+  transform: translateY(-2px);
+}
+
+/* Filter Chips with Clear Active/Inactive States */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--border-radius-full);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.filter-chip.active {
+  background: var(--accent-secondary);
+  color: #ffffff;
+  border-color: var(--accent-secondary);
+  box-shadow: 0 4px 12px rgba(15, 61, 62, 0.2);
+}
+
+.filter-chip:hover:not(.active) {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+/* Base Card Elevation & Hover Lift */
+.card-elevated {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.card-elevated:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Image Zoom on Hover */
+.image-zoom-container {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.image-zoom-container img {
+  transition: transform var(--transition-normal);
+}
+
+.image-zoom-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Empty State Styling */
+.empty-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px dashed rgba(15, 23, 42, 0.15);
+}
+
+.empty-state-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff7ed;
+  color: #f97316;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+  max-width: 400px;
+  margin-bottom: 1.5rem;
 }
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
 .animate-fade-in {
-  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.35s ease-out forwards;
 }
-
-.animate-delay-1 { animation-delay: 0.1s; }
-.animate-delay-2 { animation-delay: 0.2s; }
-.animate-delay-3 { animation-delay: 0.3s; }
 
 /* Scrollbar */
 ::-webkit-scrollbar {

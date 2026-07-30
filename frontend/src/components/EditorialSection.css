@@ -7,14 +7,15 @@
 .editorial-container {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 4rem var(--spacing-xl);
+  padding: 4.5rem var(--spacing-xl);
 }
 
 .marquee-section {
-  padding: 2rem 0;
-  background: #fff7ed;
+  padding: 1.5rem 0;
+  background: #e6f4f4;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
 }
 
 .section-header {
@@ -26,21 +27,31 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
+  padding: 6px 16px;
   background: #fff7ed;
-  border: 1px solid rgba(234, 88, 12, 0.2);
-  color: #ea580c;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  color: #f97316;
   border-radius: var(--border-radius-full);
   font-size: 0.85rem;
   font-weight: 700;
   margin-bottom: 1rem;
 }
 
+.editorial-pill.teal-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #86efac;
+}
+
 .editorial-title {
-  font-size: 2.5rem;
+  font-size: 2.6rem;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.03em;
+}
+
+.editorial-title.text-white {
+  color: #ffffff;
 }
 
 .editorial-subtitle {
@@ -49,10 +60,14 @@
   line-height: 1.6;
 }
 
+.editorial-subtitle.text-slate-300 {
+  color: #cbd5e1;
+}
+
 /* Pastel Highlight Cards Grid */
 .pastel-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
 }
 
@@ -69,20 +84,20 @@
 }
 
 .pastel-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: 0 16px 35px -10px rgba(15, 23, 42, 0.1);
 }
 
 .peach-tint {
-  background: #fff7ed; /* Soft Peach */
+  background: #fff7ed;
 }
 
 .lavender-tint {
-  background: #f5f3ff; /* Soft Lavender */
+  background: #f5f3ff;
 }
 
 .mint-tint {
-  background: #ecfdf5; /* Soft Mint */
+  background: #ecfdf5;
 }
 
 .pastel-icon-badge {
@@ -90,7 +105,7 @@
   height: 52px;
   border-radius: 16px;
   background: #ffffff;
-  color: #ea580c;
+  color: #0f3d3e;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,24 +133,84 @@
   justify-content: space-between;
   font-weight: 700;
   font-size: 0.95rem;
-  color: #0f172a;
+  color: #0f3d3e;
   padding-top: 1rem;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-/* Carousel Section */
-.carousel-showcase-section {
-  padding: 4rem var(--spacing-xl);
-  background: #ffffff;
-  border-top: 1px solid rgba(15, 23, 42, 0.06);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+/* "Everything Your Trip Needs" Section (Deep Teal Contrast) */
+.everything-trip-section {
+  background: #0f3d3e; /* Deep Editorial Teal */
+  padding: 5rem var(--spacing-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.carousel-wrapper {
+.everything-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 2rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--transition-normal);
+
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
   align-items: center;
-  padding: 1rem 0;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.teal-bg { background: #0284c7; }
+.orange-bg { background: #f97316; }
+.navy-bg { background: #1b2a4a; }
+
+.feature-card h4 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.feature-card p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.feature-badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: var(--border-radius-full);
+  background: rgba(255, 255, 255, 0.15);
+  color: #86efac;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 /* Creators Grid */
@@ -151,7 +226,9 @@
   .pastel-cards-grid {
     grid-template-columns: 1fr;
   }
-  
+  .everything-grid {
+    grid-template-columns: 1fr;
+  }
   .creators-grid {
     flex-direction: column;
     gap: 2rem;

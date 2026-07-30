@@ -5,7 +5,7 @@ const CurvedLoop = ({
   marqueeText = '',
   speed = 2,
   className,
-  curveAmount = 400,
+  curveAmount = 100,
   direction = 'left',
   interactive = true
 }) => {
@@ -21,7 +21,10 @@ const CurvedLoop = ({
   const [offset, setOffset] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid.replace(/:/g, '')}`;
-  const pathD = `M-100,40 Q500,${40 + curveAmount} 1540,40`;
+  
+  // Keep the curve comfortably within the 220px height viewBox so text is never cut off!
+  const safeCurve = Math.min(curveAmount, 100);
+  const pathD = `M-100,50 Q720,${50 + safeCurve} 1540,50`;
 
   const dragRef = useRef(false);
   const lastXRef = useRef(0);
@@ -113,7 +116,7 @@ const CurvedLoop = ({
       onPointerUp={endDrag}
       onPointerLeave={endDrag}
     >
-      <svg className="curved-loop-svg" viewBox="0 0 1440 120">
+      <svg className="curved-loop-svg" viewBox="0 0 1440 220">
         <text ref={measureRef} xmlSpace="preserve" style={{ visibility: 'hidden', opacity: 0, pointerEvents: 'none' }}>
           {text}
         </text>

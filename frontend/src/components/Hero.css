@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 130px var(--spacing-xl) var(--spacing-3xl);
+  padding: 140px var(--spacing-xl) var(--spacing-3xl);
   overflow: hidden;
   background: var(--bg-primary);
 }
@@ -23,10 +23,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 16px;
+  padding: 6px 18px;
   background: #fff7ed;
-  border: 1px solid rgba(234, 88, 12, 0.2);
-  color: #ea580c;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  color: #f97316;
   border-radius: var(--border-radius-full);
   font-size: 0.88rem;
   font-weight: 700;
@@ -43,7 +43,7 @@
 }
 
 .hero-rotate-text {
-  color: #ea580c;
+  color: #f97316;
 }
 
 .hero-subtitle {
@@ -62,7 +62,7 @@
   border-radius: var(--border-radius-full);
   width: 100%;
   max-width: 620px;
-  margin-bottom: var(--spacing-3xl);
+  margin-bottom: 2.5rem;
   box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1);
   border: 1px solid rgba(15, 23, 42, 0.08);
 }
@@ -76,7 +76,7 @@
 }
 
 .search-icon {
-  color: #ea580c;
+  color: #f97316;
 }
 
 .search-input {
@@ -98,7 +98,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-xs);
-  background: #ea580c;
+  background: #f97316;
   color: #ffffff;
   border: none;
   padding: 14px 28px;
@@ -106,38 +106,52 @@
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.25);
   transition: all var(--transition-fast);
 }
 
 .search-button:hover {
-  background: #c2410c;
+  background: #ea580c;
   transform: translateY(-1px);
 }
 
+/* Stats Section Fix */
 .hero-stats {
   display: flex;
-  gap: var(--spacing-3xl);
+  gap: 3rem;
   justify-content: center;
+  align-items: flex-start;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
-  padding-top: var(--spacing-xl);
+  padding-top: 2rem;
   width: 100%;
-  max-width: 600px;
+  max-width: 680px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 140px;
+  padding: 0 10px;
 }
 
 .stat-item h3 {
   font-size: 2.2rem;
   color: #0f172a;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   font-weight: 800;
+  line-height: 1;
 }
 
 .stat-item p {
   color: #64748b;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
+  margin: 0;
 }
 
 @media (max-width: 768px) {
@@ -161,6 +175,6 @@
   
   .hero-stats {
     flex-wrap: wrap;
-    gap: var(--spacing-xl);
+    gap: 1.5rem;
   }
 }

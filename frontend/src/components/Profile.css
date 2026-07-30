@@ -38,7 +38,7 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: #ea580c;
+  background: #f97316;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -46,7 +46,20 @@
   font-weight: 800;
   color: #ffffff;
   border: 3px solid #ffffff;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.25);
+}
+
+.gradient-avatar {
+  background: linear-gradient(135deg, #f97316 0%, #0f3d3e 100%) !important;
+}
+
+.profile-avatar-img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 61, 62, 0.2);
 }
 
 .level-badge-overlay {

@@ -1,7 +1,7 @@
-import React, { useState, useContext, useRef, useEffect } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  Plane, Compass, Calendar, User, Building2, 
+  Plane, Compass, Calendar, User, Menu, X, Building2, 
   UtensilsCrossed, Shield, Bookmark, Briefcase, Clock, 
   Trophy, Gift, Share2, BookOpen, Search, Coins, ChevronDown,
   Users, Globe
@@ -9,17 +9,6 @@ import {
 import { AuthContext } from '../context/AuthContext';
 import { CurrencyContext } from '../context/CurrencyContext';
 import NotificationMenu from './NotificationMenu';
-import {
-  Navbar as ResizableNavbarContainer,
-  NavBody,
-  NavItems,
-  MobileNav,
-  NavbarLogo,
-  NavbarButton,
-  MobileNavHeader,
-  MobileNavToggle,
-  MobileNavMenu,
-} from './ui/resizable-navbar';
 import './Navbar.css';
 
 const CurrencySelector = () => {
@@ -48,28 +37,28 @@ const CurrencySelector = () => {
 
 const Navbar = () => {
   const { user, verificationStatus } = useContext(AuthContext);
+  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  const navItems = [
-    { name: "Discover", link: "/" },
-    { name: "Feed", link: "/social" },
-    { name: "Explore", link: "/explore" },
-    { name: "Hotels", link: "/hotels" },
-    { name: "Dining", link: "/restaurants" },
-    { name: "Bookings", link: "/bookings" },
-    { name: "Group Trips", link: "/group-trips" },
-  ];
-
   useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setMoreDropdownOpen(false);
       }
     };
+
+    window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
   const closeAllMenus = () => {
@@ -78,23 +67,41 @@ const Navbar = () => {
   };
 
   return (
-    <ResizableNavbarContainer className="top-4">
-      {/* Desktop Navigation */}
-      <NavBody>
-        <NavbarLogo>
-          <Link to="/" className="navbar-logo" onClick={closeAllMenus}>
-            <Plane className="logo-icon" size={22} />
-            <span>Tripwiser</span>
+    <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="navbar-container">
+        <Link to="/" className="navbar-logo" onClick={closeAllMenus}>
+          <Plane className="logo-icon" size={24} />
+          <span className="logo-text">Tripwiser</span>
+        </Link>
+
+        {/* Desktop Links */}
+        <nav className="navbar-links-desktop">
+          <Link to="/" className="nav-link" onClick={closeAllMenus}>
+            <Compass size={16} /> Discover
           </Link>
-        </NavbarLogo>
+          <Link to="/social" className="nav-link" onClick={closeAllMenus}>
+            <Share2 size={16} /> Feed
+          </Link>
+          <Link to="/explore" className="nav-link" onClick={closeAllMenus}>
+            <Search size={16} /> Explore
+          </Link>
+          <Link to="/hotels" className="nav-link" onClick={closeAllMenus}>
+            <Building2 size={16} /> Hotels
+          </Link>
+          <Link to="/restaurants" className="nav-link" onClick={closeAllMenus}>
+            <UtensilsCrossed size={16} /> Dining
+          </Link>
+          <Link to="/bookings" className="nav-link" onClick={closeAllMenus}>
+            <Calendar size={16} /> Bookings
+          </Link>
+          <Link to="/group-trips" className="nav-link" onClick={closeAllMenus}>
+            <Users size={16} /> Group Trips
+          </Link>
 
-        <NavItems items={navItems} />
-
-        <div className="flex items-center gap-3">
           {/* More Dropdown */}
           <div className="nav-dropdown-wrapper" ref={dropdownRef}>
             <button 
-              className={`nav-dropdown-btn-pill ${moreDropdownOpen ? 'active' : ''}`}
+              className={`nav-link nav-dropdown-btn ${moreDropdownOpen ? 'active' : ''}`}
               onClick={() => setMoreDropdownOpen(!moreDropdownOpen)}
               type="button"
             >
@@ -104,16 +111,16 @@ const Navbar = () => {
             {moreDropdownOpen && (
               <div className="nav-dropdown-menu">
                 <Link to="/passport" className="dropdown-item" onClick={closeAllMenus}>
-                  <Globe size={16} /> Passport
+                  <Globe size={16} /> Digital Passport
                 </Link>
                 <Link to="/blogs" className="dropdown-item" onClick={closeAllMenus}>
                   <BookOpen size={16} /> Blogs
                 </Link>
                 <Link to="/saved-trips" className="dropdown-item" onClick={closeAllMenus}>
-                  <Bookmark size={16} /> Saved
+                  <Bookmark size={16} /> Saved Trips
                 </Link>
                 <Link to="/leaderboard" className="dropdown-item" onClick={closeAllMenus}>
-                  <Trophy size={16} /> Ranks
+                  <Trophy size={16} /> Leaderboard
                 </Link>
                 <Link to="/rewards" className="dropdown-item" onClick={closeAllMenus}>
                   <Gift size={16} /> Rewards
@@ -123,91 +130,90 @@ const Navbar = () => {
           </div>
 
           {user && user.role === 'ADMIN' && (
-            <Link to="/admin" className="nav-admin-pill" onClick={closeAllMenus}>
+            <Link to="/admin" className="nav-link nav-admin" onClick={closeAllMenus}>
               <Shield size={16} /> Admin
             </Link>
           )}
 
-          {user && user.role === 'BUSINESS_PARTNER' && (
-            <Link to="/business/dashboard" className="nav-business-pill" onClick={closeAllMenus}>
+          {user && user.role === 'BUSINESS_PARTNER' && verificationStatus === 'APPROVED' && (
+            <Link to="/business/dashboard" className="nav-link nav-business" onClick={closeAllMenus}>
               <Briefcase size={16} /> Partner
             </Link>
           )}
 
-          {user ? (
-            <div className="flex items-center gap-2">
-              <NotificationMenu />
-              <Link to="/profile">
-                <NavbarButton variant="secondary" className="!px-4 !py-2">
-                  <User size={16} className="inline mr-1" /> Profile
-                </NavbarButton>
-              </Link>
-            </div>
-          ) : (
-            <Link to="/profile">
-              <NavbarButton variant="primary">
-                Sign In
-              </NavbarButton>
-            </Link>
-          )}
-
-          <CurrencySelector />
-        </div>
-      </NavBody>
-
-      {/* Mobile Navigation */}
-      <MobileNav>
-        <MobileNavHeader>
-          <NavbarLogo>
-            <Link to="/" className="navbar-logo" onClick={closeAllMenus}>
-              <Plane className="logo-icon" size={20} />
-              <span>Tripwiser</span>
-            </Link>
-          </NavbarLogo>
-          <MobileNavToggle
-            isOpen={mobileMenuOpen}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          />
-        </MobileNavHeader>
-
-        <MobileNavMenu
-          isOpen={mobileMenuOpen}
-          onClose={() => setMobileMenuOpen(false)}
-        >
-          {navItems.map((item, idx) => (
-            <Link
-              key={`mobile-link-${idx}`}
-              to={item.link}
-              onClick={closeAllMenus}
-              className="text-slate-800 font-semibold py-1 hover:text-orange-600 w-full"
-            >
-              {item.name}
-            </Link>
-          ))}
-          <div className="flex w-full flex-col gap-2 pt-2 border-t border-slate-100">
-            <Link to="/passport" onClick={closeAllMenus} className="text-slate-700 text-sm font-semibold flex items-center gap-2 py-1">
-              <Globe size={16} /> Digital Passport
-            </Link>
-            <Link to="/blogs" onClick={closeAllMenus} className="text-slate-700 text-sm font-semibold flex items-center gap-2 py-1">
-              <BookOpen size={16} /> Travel Blogs
-            </Link>
+          <div className="nav-right-controls">
             {user ? (
-              <Link to="/profile" onClick={closeAllMenus} className="w-full mt-2">
-                <NavbarButton variant="primary" className="w-full">
-                  Profile
-                </NavbarButton>
+              <div className="nav-user-controls">
+                <NotificationMenu />
+                <Link to="/profile" className="nav-button" onClick={closeAllMenus}>
+                  <User size={16} /> Profile
+                </Link>
+              </div>
+            ) : (
+              <Link to="/profile" className="nav-button" onClick={closeAllMenus}>
+                <User size={16} /> Sign In
+              </Link>
+            )}
+
+            <CurrencySelector />
+          </div>
+        </nav>
+
+        <button 
+          className="mobile-toggle"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle navigation menu"
+        >
+          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer Menu */}
+      {mobileMenuOpen && (
+        <div className="mobile-menu-drawer animate-fade-in">
+          <Link to="/" className="mobile-link" onClick={closeAllMenus}>
+            <Compass size={18} /> Discover
+          </Link>
+          <Link to="/social" className="mobile-link" onClick={closeAllMenus}>
+            <Share2 size={18} /> Social Feed
+          </Link>
+          <Link to="/explore" className="mobile-link" onClick={closeAllMenus}>
+            <Search size={18} /> Explore
+          </Link>
+          <Link to="/hotels" className="mobile-link" onClick={closeAllMenus}>
+            <Building2 size={18} /> Luxury Hotels
+          </Link>
+          <Link to="/restaurants" className="mobile-link" onClick={closeAllMenus}>
+            <UtensilsCrossed size={18} /> Dining
+          </Link>
+          <Link to="/bookings" className="mobile-link" onClick={closeAllMenus}>
+            <Calendar size={18} /> My Bookings
+          </Link>
+          <Link to="/group-trips" className="mobile-link" onClick={closeAllMenus}>
+            <Users size={18} /> Group Trips
+          </Link>
+          <Link to="/passport" className="mobile-link" onClick={closeAllMenus}>
+            <Globe size={18} /> Digital Passport
+          </Link>
+          <Link to="/blogs" className="mobile-link" onClick={closeAllMenus}>
+            <BookOpen size={18} /> Travel Blogs
+          </Link>
+          
+          <div className="mobile-drawer-footer">
+            <CurrencySelector />
+            {user ? (
+              <Link to="/profile" className="nav-button w-full text-center justify-center" onClick={closeAllMenus}>
+                <User size={18} /> My Profile
               </Link>
             ) : (
-              <Link to="/profile" onClick={closeAllMenus} className="w-full mt-2">
-                <NavbarButton variant="primary" className="w-full">
-                  Sign In
-                </NavbarButton>
+              <Link to="/profile" className="nav-button w-full text-center justify-center" onClick={closeAllMenus}>
+                <User size={18} /> Sign In / Register
               </Link>
             )}
           </div>
-        </MobileNavMenu>
-      </MobileNav>
-    </ResizableNavbarContainer>
+        </div>
+      )}
+    </header>
   );
 };
 

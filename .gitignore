@@ -1,6 +1,7 @@
 # IDE
 .vscode/
 .metadata/
+.agents
 
 # Node
 node_modules/
