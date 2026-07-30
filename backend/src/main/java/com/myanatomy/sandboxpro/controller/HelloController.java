@@ -1,22 +1,22 @@
 package com.myanatomy.sandboxpro.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.myanatomy.sandboxpro.service.HelloService;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api")
 public class HelloController {
 
+    @Autowired
+    private HelloService helloService;
+
     @GetMapping("/hello")
     public Map<String, String> hello() {
-        Map<String, String> response = new HashMap<>();
-        response.put("status", "UP");
-        response.put("message", "Welcome to TripWiser Sandbox Pro Backend!");
-        response.put("timestamp", String.valueOf(System.currentTimeMillis()));
-        return response;
+        return helloService.getHelloMessage();
     }
 }
