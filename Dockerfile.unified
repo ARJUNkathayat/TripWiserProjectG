@@ -1,0 +1,39 @@
+# ==========================================
+# UNIFIED DOCKERFILE FOR ALL 4 MICROSERVICES
+# Deploy your ENTIRE backend as ONE single container on Render/Railway!
+# ==========================================
+
+# Step 1: Build Stage
+FROM maven:3.9.6-eclipse-temurin-21 AS build
+WORKDIR /app
+
+# Copy all microservices
+COPY api-gateway ./api-gateway
+COPY user-service ./user-service
+COPY booking-service ./booking-service
+COPY recommendation-service ./recommendation-service
+
+# Build all 4 JARs skipping tests
+RUN cd user-service && mvn clean package -DskipTests
+RUN cd booking-service && mvn clean package -DskipTests
+RUN cd recommendation-service && mvn clean package -DskipTests
+RUN cd api-gateway && mvn clean package -DskipTests
+
+# Step 2: Runtime Stage
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+# Copy built JARs from build stage
+COPY --from=build /app/user-service/target/*.jar user-service.jar
+COPY --from=build /app/booking-service/target/*.jar booking-service.jar
+COPY --from=build /app/recommendation-service/target/*.jar recommendation-service.jar
+COPY --from=build /app/api-gateway/target/*.jar api-gateway.jar
+
+# Copy entrypoint script
+COPY start-unified-backend.sh .
+RUN chmod +x start-unified-backend.sh
+
+# Expose API Gateway Port
+EXPOSE 8085
+
+ENTRYPOINT ["/app/start-unified-backend.sh"]
