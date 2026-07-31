@@ -20,6 +20,7 @@
 
     <properties>
         <java.version>17</java.version>
+        <start-class>com.myanatomy.sandboxpro.SandboxproApplication</start-class>
     </properties>
 
     <dependencies>
@@ -75,6 +76,9 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.myanatomy.sandboxpro.SandboxproApplication</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>
